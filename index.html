@@ -8,6 +8,7 @@
 <title>Recall Me | 내 단어장</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./src/app.css">
+<link rel="stylesheet" href="./src/games.css">
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,6 +26,7 @@
  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1 1-6zm9-9 5 5"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9zm1 4h4"/></symbol>
+ <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 5h8c4 0 5 4 6 11 .4 3-2.2 4-4 2l-3-3H9l-3 3c-2 2-4.4 1-4-2C3 9 4 5 8 5Z"/><path d="M6 10h4m-2-2v4m7-1h.1m2.2-2.3h.1"/></symbol>
 </svg>
 <header>
  <div class="wrap top">
@@ -34,6 +36,7 @@
   <nav aria-label="화면 선택">
    <a href="#book" id="navBook" aria-current="page"><svg class="i"><use href="#i-book"/></svg>내 단어장</a>
    <a href="#history" id="navHistory"><svg class="i"><use href="#i-clock"/></svg>학습 기록</a>
+   <a href="#games" id="navGames"><svg class="i"><use href="#i-game"/></svg>미니게임</a>
   </nav>
   <button class="plain" data-action="data"><svg class="i"><use href="#i-save"/></svg>데이터 관리</button>
  </div>
@@ -83,6 +86,7 @@
    <g transform="rotate(20 315 103)"><rect x="309" y="54" width="13" height="75" rx="3" fill="#ef825d"/><rect x="309" y="61" width="13" height="7" fill="#fff1c4"/><path d="M309 129h13l-6 15z" fill="#ffe4ae"/><path d="m313 138 3 6 2-6z" fill="#1c394e"/></g>
   </svg>
  </section>
+ <section id="arcade" aria-label="복습 미니게임" hidden></section>
  <section id="panel" hidden>
   <div id="heading" class="row between"></div>
   <div id="tools" class="row">

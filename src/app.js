@@ -1,6 +1,7 @@
 import {loadModel, planSession} from './review_planner.js';
 import {KEY, key, loadBook, saveBook, putCard, removeCard, importPlan, addBatch, toCSV, parseBook, recordAttempt} from './wordbook.js';
 import {startStudy} from './study.js';
+import {showGames, closeGame} from './games.js';
 import {historyData, overviewHTML, missedWords} from './study_report.js';
 
 const $ = id => document.getElementById(id);
@@ -128,12 +129,20 @@ function hero() {
 function render() {
   if (!book) return;
   const log=isHistory(), starter=isStarter();
-  document.title='Recall Me | '+(log?'학습 기록':'내 단어장');
+  const games=location.hash==='#games';
+  document.title='Recall Me | '+(games?'미니게임':log?'학습 기록':'내 단어장');
+  $('navGames').setAttribute('aria-current',games?'page':'false');
   $('navHistory').setAttribute('aria-current',log?'page':'false');
-  $('navBook').setAttribute('aria-current',log?'false':'page');
-  $('hero').hidden=log;
-  $('panel').hidden=false;
+  $('navBook').setAttribute('aria-current',log || games?'false':'page');
+  $('hero').hidden=log || games;
+  $('panel').hidden=games;
   overview.hidden=!log;
+  $('arcade').hidden=!games;
+  if (games) {
+    showGames($('arcade'), {book, model, examples, dateKey, esc, icon});
+    return;
+  }
+  closeGame();
   if (log) {
     report=historyData(book.events,period);
     if (!report.bins[selected]) selected=-1;

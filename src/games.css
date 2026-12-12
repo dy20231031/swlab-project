@@ -1,0 +1,204 @@
+/* 학습 앱 안의 게임 선택 화면 */
+.arcTitle,.arcNote,.arcInfo>div,.arcHud,.arcCaption,.arcInput,.arcTools,.arcActions,
+.arcHearts,.arcScore,.gameLog li{display:flex;align-items:center;gap:10px}
+.arcTitle,.arcNote,.arcInfo>div,.arcCaption,.gameLog li{justify-content:space-between}
+.arcTitle h1{font-size:30px}
+.arcTitle p,.arcNote p,.arcInfo p{color:var(--soft);font-size:14px;margin-top:6px}
+.arcTitle .seg{background:#e8eef2}
+.arcTitle .seg button{white-space:nowrap}
+.arcGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:23px}
+.arcGrid article{min-width:0;border-radius:21px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.arcPicture{height:clamp(166px,19vw,226px);position:relative;isolation:isolate;overflow:hidden}
+.arcInfo{padding:23px 26px 25px}
+.arcInfo span{font-size:13px;font-weight:700;padding:5px 11px;border-radius:9px;background:var(--mint);color:var(--teal)}
+.arcGrid article+article .arcInfo span{background:#ebeffc;color:#41549b}
+.arcInfo p{margin:11px 0 20px;line-height:1.65}
+.arcNote{margin-top:20px;border:1px solid #d5ebe7;border-radius:16px;background:#e9f7f3;color:#0b584e;padding:18px 25px}
+.arcNote p{margin-top:2px;font-size:13.5px;color:#39645c}
+.arcNote a{font-size:14px;font-weight:700;white-space:nowrap}
+/* 게임 공통 배경 */
+.arcPicture.catch,.arcStage.catch{background:radial-gradient(ellipse at 50% 98%,#eeb9d6,transparent 55%),linear-gradient(165deg,#121c50,#34469d 58%,#a684c2)}
+.arcPicture.defense,.arcStage.defense{background:radial-gradient(ellipse at 52% 94%,#ffb283,transparent 52%),linear-gradient(165deg,#16174e,#65459d 54%,#eb8baa)}
+.arcStage.royal{background:radial-gradient(ellipse at 45% 95%,#ffb498,transparent 50%),linear-gradient(170deg,#1b1442,#852e95 68%,#e0709d)}
+.landscape{position:absolute;inset:0;pointer-events:none;user-select:none;overflow:hidden}
+.landscape>*{position:absolute}
+.landscape i{font-style:normal;color:#fff6dd;line-height:1}
+.landscape .moon{width:clamp(45px,11%,87px);top:8%;right:7%;filter:drop-shadow(0 0 13px #ffe7937d)}
+.landscape .land{width:100%;height:100%;inset:0}
+.landscape .cat{height:65%;bottom:-1%;left:10%}
+.landscape .castle{height:86%;bottom:4%;left:-2%}
+.defense .landscape .cat{height:41%;left:24%}
+.crew,.constellation{height:79%;bottom:7%;right:5%;width:55%}
+.crew svg,.constellation svg{position:absolute;filter:drop-shadow(2px 6px 6px #20194b55);animation:arcBob 3.4s ease-in-out infinite}
+.crew svg:first-child{width:33%;bottom:19%}
+.crew svg:nth-child(2){width:45%;bottom:32%;left:24%;animation-delay:-1s}
+.crew svg:last-child{width:32%;bottom:5%;right:2%;animation-delay:-1.7s}
+.constellation svg{width:19%;filter:drop-shadow(0 0 12px #ffda64aa)}
+.constellation svg:first-child{left:5%;bottom:44%}
+.constellation svg:nth-child(2){width:28%;left:34%;bottom:55%;animation-delay:-1s}
+.constellation svg:last-child{right:11%;bottom:26%;animation-delay:-2s}
+@keyframes arcBob{0%,100%{transform:translateY(2px) rotate(-5deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+/* 1판 단위로 열리는 전용 게임 창 */
+.arcGame{--gold:#ffdf74;--paper:#f5f6ff;--muted:#cfdbff;--vh:100dvh;
+ position:fixed;inset:0;margin:auto;width:min(870px,95vw);height:min(625px,calc(var(--vh) - 26px));
+ max-width:100vw;max-height:100dvh;color:var(--paper);background:#121e49;overflow:hidden;letter-spacing:-.015em}
+.arcGame[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.arcGame::backdrop{background:#081a33a8;backdrop-filter:blur(4px)}
+.arcGame button{border-radius:11px;line-height:1.35;padding:9px 15px;background:#293967;border-color:#8096c869;color:#f3f6ff;min-height:40px}
+.arcGame button:enabled:hover{background:#374e8d;border-color:#acbbef}
+.arcGame button:focus-visible{outline:3px solid #8decd9;outline-offset:1px}
+.arcGame .arcGold,.arcGame .arcGold:hover:enabled{color:#30213f;border:1px solid #ffeb93;background:linear-gradient(#ffec98,#ffcf59);font-weight:800}
+.arcGame .arcGold:hover:enabled{filter:brightness(1.07)}
+.arcHud{padding:12px 18px;border-bottom:1px solid #ffffff26}
+.arcHud>b{font-size:19px;letter-spacing:-.035em}
+.arcHud button{padding:7px 11px;min-height:36px;font-size:13px}
+.arcHearts{gap:3px;color:#ff7598}
+.arcHearts svg{width:19px}
+.arcScore{color:var(--gold);font-size:17px;font-weight:800;margin-left:auto;margin-right:8px}
+.arcScore i{font-size:14px;font-style:normal;color:#95f0d1}
+.arcStage,.arcBoard{position:relative;min-height:0;isolation:isolate}
+.arcStage{overflow:hidden}
+.arcBoard{display:flex;height:100%;align-items:center;flex-direction:column;text-align:center;overflow:auto;scrollbar-width:thin}
+.arcBoard h2{font-size:clamp(26px,4vw,38px);max-height:26%;max-width:84%;overflow:auto}
+.arcStage .moon{top:12%;right:5%;width:9%;max-width:72px}
+.arcStage .cat{height:29%;left:4%}
+.arcStage .castle{max-width:25%;height:auto;left:-3%;bottom:5%}
+.arcStage.defense .cat{height:auto;width:13%;left:10%;bottom:2%}
+.arcCaption{width:100%;font-weight:700;color:#ffeb9d;font-size:16px;padding:14px 24px}
+.arcTime{color:#d8f9ef;font-weight:750}
+.arcTip{margin:20px auto 25px;padding:7px 14px;background:#101945d9;border-radius:10px;font-size:14px;max-width:80%}
+.arcField{position:relative;flex:1;width:90%;margin:38px auto 12px;min-height:10px}
+.stars{display:flex;justify-content:center;align-items:flex-start;gap:2%;position:absolute;inset:0 0 auto}
+.arcGame .starChoice{overflow-wrap:anywhere;flex:1;min-width:0;max-width:275px;min-height:94px;padding:16px 6px 8px;position:relative;
+ border-radius:16px;color:#263465;background:#fafaff;flex-direction:column;border:2px solid white;box-shadow:0 5px #b0beef,0 10px 23px #18194a47}
+.arcGame .starChoice:hover:enabled{color:#143255;background:#c7fced;border-color:white}
+.starChoice svg{position:absolute;width:39px;top:-24px;filter:drop-shadow(0 0 10px #ffcf59cc)}
+.starChoice strong{max-width:100%;font-size:clamp(16px,2.6vw,24px);line-height:1.15}
+.starChoice small{display:inline-block;padding:1px 7px;background:#e7edff;border:1px solid #c6d3f6;color:#415089;border-radius:7px;font-weight:700}
+.arcStage[data-kind=spell] .arcBoard{justify-content:space-between}
+.spellBoss{display:grid;justify-items:center;min-height:0;width:85%;grid-template-rows:minmax(0,1fr) auto;padding-bottom:15px}
+.spellBoss svg{height:100%;max-height:140px;max-width:100%;animation:arcBob 3s infinite}
+.spellBoss h2{max-height:105px}
+.arcStage[data-kind=battle] .landscape{bottom:155px}
+.arcRoad{width:100%;flex:1 1 auto;min-height:170px;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 0 13px}
+.arcRoad:before{position:absolute;left:19%;top:6%;height:90%;width:2px;content:"";background:linear-gradient(transparent,#fff8b8 55%,#ffd055);box-shadow:0 0 10px #ffe58b}
+.arcStage.frozen .arcRoad{background:#94edff23;box-shadow:inset 0 0 35px #81c9fa88}
+.arcStage.frozen .arcTime{color:#9beffd}
+.lane{--size:clamp(120px,25vw,225px);position:relative;margin-left:calc(19% - var(--size)/2);margin-right:calc(var(--size) + 6px);height:100%;min-height:0;max-height:235px}
+.arcGame .enemy,.arcGame .enemy:hover:enabled{display:flex;gap:0;flex-direction:column;align-items:center;
+ background:none;border:0;padding:0;position:absolute;top:0;height:100%;width:var(--size)}
+.enemy span{font-size:clamp(14px,1.8vw,18px);color:#102749;background:#fff;border:2px solid white;
+ border-radius:13px;padding:6px 10px;font-weight:800;max-height:62%;max-width:100%;overflow:auto}
+.enemy[aria-pressed=true] span{background:var(--gold);border-color:#ffedaa}
+.enemy svg{flex:1;min-height:0;max-width:86%;width:auto;max-height:132px;overflow:visible;filter:drop-shadow(1px 3px 3px #29194460)}
+.arcForm{width:100%;padding:12px min(8%,62px) 16px;background:#10183de8;margin-top:auto}
+.arcMsg{font-size:14px;line-height:1.35;color:#e5eaff;margin-bottom:9px}
+.arcInput{gap:8px}
+.arcInput input{font-size:18px;height:48px;border:2px solid #98b3e9;color:#152450}
+.arcInput button{min-width:90px;height:48px;font-size:16px}
+.arcTools{justify-content:center;margin-top:9px;gap:8px}
+.arcTools button{flex:1;max-width:195px;font-size:14px;padding:6px 3px}
+.arcOverlay{position:absolute;inset:0;background:#111836ce;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:5}
+.arcStage[data-kind=feedback] .landscape{opacity:.54}
+.arcBoard:has(.arcPanel){padding:20px 0}
+.arcPanel{position:relative;margin:auto;width:min(92%,490px);text-align:center;padding:23px 25px;
+ border-radius:22px;background:#131d4bf7;box-shadow:0 12px 32px #12133163;border:1px solid #ffffff30}
+.arcPanel p{color:var(--muted);font-size:14px}
+.arcPanel h2{max-width:100%;max-height:none;margin-bottom:7px;font-size:25px}
+.arcPanel button{margin:12px 3px 0}
+.arcPanel button.arcGold{min-width:150px}
+.arcPanel p.scoreText{font-size:19px;font-weight:800;color:#ffe485;margin-bottom:4px}
+.arcPanel p+p{margin-top:3px}
+.solved{padding:4px 0 12px}
+.solved+.solved{border-top:1px solid #ffffff2b;padding:12px 0 5px}
+.solved>*{display:block}
+.solved b{font-size:28px;line-height:1.25}
+.solved span{font-size:18px;margin:5px 0}
+.arcPanel .ok,.arcPanel .miss{font-weight:700;font-size:15px;color:#79efca}
+.arcPanel .miss{color:#ffabac}
+.gameLog{list-style:none;text-align:left;padding:0;margin:13px 0 8px}
+.gameLog li{border-top:1px solid #ffffff21;padding:8px 0}
+.gameLog li>span{flex:none;text-align:right;max-width:43%;font-size:14px!important}
+.gameLog small{color:#ffdc81}
+.arcActions{justify-content:center;flex-wrap:wrap;gap:7px}
+.arcActions button,.arcActions button.arcGold{min-width:0;flex:1 1 39%;margin:0}
+.arcActions [data-arc=other],.arcActions [data-arc=retry]{flex-basis:100%}
+
+@media(max-width:850px) {
+  .arcTitle{align-items:flex-start;flex-direction:column}
+  .arcInfo{padding:18px}
+  .arcInfo h2{font-size:21px}
+  .arcInfo p{font-size:13px;min-height:66px}
+  .arcGrid{gap:15px}
+}
+@media(max-width:740px) {
+  .top nav{gap:8px}
+  .arcGrid{grid-template-columns:1fr;margin-top:17px}
+  .arcPicture{height:clamp(140px,36vw,198px)}
+  .arcInfo{padding:15px 18px 18px}
+  .arcInfo p{min-height:0;margin:8px 0 13px}
+  .arcInfo p br{display:none}
+  .arcTitle h1{font-size:26px}
+  .arcNote{padding:15px;display:block}
+  .arcNote a{display:inline-block;margin-top:7px}
+  .arcTitle .seg{width:100%}
+  .arcTitle .seg button{flex:1}
+  .arcGame{width:100vw;height:var(--vh);border-radius:0}
+  .arcHud{padding:11px 12px;gap:6px}
+  .arcHud>b{font-size:16px}
+  .arcScore{font-size:14px;gap:6px;margin-right:1px}
+  .arcScore i{display:none}
+  .arcHearts{gap:1px}
+  .arcHearts svg{width:13px;height:14px}
+  .arcHud button{font-size:12px;padding:6px 8px}
+  .arcStage .moon{width:13%}
+  .arcStage .cat{height:auto;width:27%}
+  .arcCaption{padding:16px;font-size:15px}
+  .arcStage[data-kind=pick] h2{margin-top:4%}
+  .arcField{width:95%;margin-bottom:12px}
+  .arcGame .starChoice{min-height:80px;padding:14px 3px 6px;border-radius:12px}
+  .starChoice svg{width:32px;top:-22px}
+  .starChoice strong{font-size:15px}
+  .arcTip{font-size:12px;padding:7px 9px;margin:17px 4% 22px auto;max-width:71%}
+  .arcPanel{padding:19px 14px}
+  .arcForm{padding:13px 12px max(17px,env(safe-area-inset-bottom))}
+  .arcTools button{font-size:13px}
+  .arcMsg{font-size:13px}
+  .arcInput button{min-width:65px}
+  .arcTitle p,.arcNote p{font-size:13px}
+  .arcTools{gap:5px}
+  .arcStage .castle{max-width:32%;left:-11%}
+  .lane{--size:clamp(112px,34vw,169px);margin-left:max(1px,calc(19% - var(--size)/2))}
+}
+@media(max-width:410px) {
+  .top nav a{font-size:13px;gap:4px;white-space:nowrap}
+  .top nav{gap:4px}
+  .arcHud{gap:5px;padding:9px}
+  .arcHud>b{font-size:14px;white-space:nowrap}
+  .arcScore{display:grid;gap:1px;font-size:13px;justify-items:center}
+  .arcHud button{font-size:12px;padding:7px}
+  .arcTools button{font-size:12px}
+  .arcTools svg{display:none}
+  .arcInfo h2{font-size:20px}
+  .arcTitle .seg button{padding-inline:5px}
+  .arcTitle .seg{gap:1px}
+  .arcActions button{font-size:13px}
+}
+.arcGame.short{height:var(--vh);width:100vw;margin-top:0;border-radius:0}
+.short .arcHud{padding:4px 10px}
+.short .arcHud button{min-height:30px;padding:5px 8px}
+.short .arcCaption{padding:4px 15px;font-size:13px}
+.short .arcForm{padding:6px 10px}
+.short .arcMsg{margin-bottom:5px;font-size:12px}
+.short .arcInput input,.short .arcInput button{min-height:36px;height:38px;font-size:16px}
+.short .arcTools{margin-top:6px}
+.short .arcTools button{min-height:32px}
+.short .arcRoad{min-height:98px;padding-bottom:5px}
+.short .arcStage[data-kind=battle] .landscape{bottom:109px}
+.short .enemy span{font-size:13px;min-height:24px;padding:2px 6px}
+.short .arcBoard h2{font-size:20px;margin-top:0}
+.short .spellBoss{padding-bottom:6px}
+.short .arcField{margin:30px auto 6px}
+.short .arcTip{margin:4px auto 8px}
+.short .starChoice{min-height:72px}
+@media(prefers-reduced-motion:reduce){.arcGame *,.arcPicture *{animation:none!important;transition:none!important}}

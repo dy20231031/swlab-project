@@ -186,7 +186,8 @@ export function startStudy({modal,model,minutes,id,icon,esc,dayLabel,getBook,rec
       button('retry','오답만 다시 풀기 '+icon('arrow'),'ink wide')+
       '<p class="sub metricNote">연습해도 이번 성적과 다음 복습일은 그대로예요.</p>':'';
     const dates=others.length?'<h3>'+(misses?'다른 단어의 복습일':'다음 복습')+'</h3>'+reviewList(others,true):'';
-    draw('학습 요약',header+detail+misses+dates+button('close','확인','primary wide topGap'));
+    const games=completed.length ? button('games',icon('game')+'오늘의 단어로 미니게임','wide topGap') : '';
+    draw('학습 요약',header+detail+misses+games+dates+button('close','확인','primary wide topGap'));
   }
   function drillDone() {
     phase='drillDone';
@@ -218,6 +219,7 @@ export function startStudy({modal,model,minutes,id,icon,esc,dayLabel,getBook,rec
     if(!target) return;
     switch(target.dataset.study) {
       case 'close': leave(); break;
+      case 'games': leave(); location.hash='games'; break;
       case 'stop': case 'back': stop(); break;
       case 'learn': case 'skip': submit(); break;
       case 'hint':
