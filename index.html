@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8fafb">
+<meta name="description" content="오늘의 공부 시간과 풀이 이력에 맞춰 영어 단어를 복습해요.">
+<title>Recall Me | 내 단어장</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/app.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.4-6.2L3 8m0-5v5h5m4-1v5l3.5 2"/></symbol>
+ <symbol id="i-save" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14c0 4 17 4 17 0V5m-17 7c0 4 17 4 17 0"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.5 16.5 5 5"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 5h.5m3.5 0h.5m3.5 0h.5"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1 1-6zm9-9 5 5"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+ <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9zm1 4h4"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#book" aria-label="Recall Me 단어장">
+   <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="#00776b"/><path d="M8 11q7-1 11 3v17q-5-4-11-3z" fill="#b7efdc"/><path d="M21 14q4-4 11-3v17q-6-1-11 3z" fill="white"/><path d="M27 11v8l2-1.5 2 1.5v-8" fill="#ffbd55"/></svg>
+   Recall Me</a>
+  <nav aria-label="화면 선택">
+   <a href="#book" id="navBook" aria-current="page"><svg class="i"><use href="#i-book"/></svg>내 단어장</a>
+   <a href="#history" id="navHistory"><svg class="i"><use href="#i-clock"/></svg>학습 기록</a>
+  </nav>
+  <button class="plain" data-action="data"><svg class="i"><use href="#i-save"/></svg>데이터 관리</button>
+ </div>
+</header>
+<main class="wrap">
+ <div id="alert" role="alert" hidden></div>
+ <div id="hosting" class="notice">단어장을 불러오고 있어요. 파일을 직접 열었다면 프로젝트 폴더에서 서버를 실행하고 <a href="http://127.0.0.1:8000/">학습 페이지</a>를 열어 주세요.</div>
+ <section id="hero" hidden>
+  <div id="heroText"></div>
+  <svg id="art" viewBox="0 0 430 230" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="wing" x2="0.3" y2="1"><stop stop-color="#267c7a"/><stop offset="1" stop-color="#12475a"/></linearGradient>
+    <linearGradient id="cover" x2="1" y2=".8"><stop stop-color="#2d6478"/><stop offset="1" stop-color="#163853"/></linearGradient>
+   </defs>
+   <path d="M40 190Q-4 135 71 92c61-34 73 5 114-48 60-74 188-37 176 43s59 40 9 103Z" fill="#c2eadf"/>
+   <path d="M402 147c-22 12-12-22-5-43s-17-46-41-39" fill="none" stroke="#71b9a7" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+   <g fill="#ef9c32"><path d="m59 63 4 11 11 4-11 4-4 11-4-11-11-4 11-4zm284-36 4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><circle cx="96" cy="36" r="4"/></g>
+   <path d="m146 20 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM31 136l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#409f91"/>
+   <ellipse cx="217" cy="199" rx="179" ry="11" fill="#acd9ce"/>
+   <g transform="translate(46 164) rotate(-11)"><rect x="10" y="-85" width="103" height="106" rx="12" fill="#ffbd55"/><rect x="5" y="-79" width="104" height="101" rx="11" fill="#fffaf0" stroke="#dae6da" stroke-width="2"/><text x="57" y="-20" fill="#24566a" font-family="Georgia,serif" font-size="47" text-anchor="middle" font-weight="bold">Aa</text><path d="M28-5h58" stroke="#e6bf75" stroke-width="4" stroke-linecap="round"/></g>
+   <g transform="translate(311 191)">
+    <path d="M1 0C-12-50 41-108 54-96 69-82 36-29 1 0" fill="#238e80"/>
+    <path d="M8 0C17-39 77-77 82-58 87-37 32-8 8 0" fill="#56b6a0"/>
+    <path d="M11 0C52-21 82-35 88-18Q93-1 11 0" fill="#83c9a6"/>
+    <path d="m10-1 35-77M12-2l55-46" stroke="#b0e4c8" fill="none" stroke-width="2"/>
+   </g>
+   <rect x="101" y="171" width="218" height="29" rx="9" fill="#c58133"/>
+   <rect x="105" y="168" width="217" height="27" rx="8" fill="#ffb444"/>
+   <path d="M318 175H144q-9 0-9 7t9 7h174q-5-7 0-14" fill="#fff8e7"/>
+   <path d="M152 182h156" stroke="#ebddc1" stroke-width="1.5"/>
+   <rect x="128" y="142" width="212" height="29" rx="8" fill="url(#cover)"/>
+   <path d="M133 148h166q9 0 9 8t-9 8H133q5-8 0-16" fill="#fffdf6"/>
+   <path d="M143 156h146" stroke="#dce5df" stroke-width="2"/>
+   <path d="M266 153h16v32l-8-6-8 6z" fill="#ee7755"/>
+   <g fill="url(#wing)">
+    <path d="M163 59q-6-19-2-36l29 16q29-11 57 0l29-16q3 18-3 37c13 21 20 86-17 88h-78c-33-3-29-60-15-89"/>
+   </g>
+   <ellipse cx="218" cy="117" rx="42" ry="32" fill="#fff3d6"/>
+   <path d="M175 98q-20 0-25 38 25-4 30-25m81-13q20 0 25 38-25-4-30-25" fill="#308583"/>
+   <g fill="#fff8e9"><circle cx="193" cy="79" r="28"/><circle cx="243" cy="79" r="28"/></g>
+   <g fill="none" stroke="#122e46" stroke-width="4"><circle cx="192" cy="80" r="22"/><circle cx="244" cy="80" r="22"/><path d="M214 79q4-4 8 0"/></g>
+   <g fill="#112f4b"><ellipse cx="195" cy="80" rx="7.5" ry="10"/><ellipse cx="241" cy="80" rx="7.5" ry="10"/></g>
+   <g fill="white"><circle cx="197" cy="76" r="3"/><circle cx="243" cy="76" r="3"/></g>
+   <path d="m210 100 8-6 8 6-8 10z" fill="#f59e34"/>
+   <path d="M200 117q5 7 10 0m13 0q5 7 10 0m-21 10q5 7 10 0" stroke="#e7c486" stroke-width="3" stroke-linecap="round" fill="none"/>
+   <g fill="#ffa943"><ellipse cx="196" cy="145" rx="12" ry="5"/><ellipse cx="240" cy="145" rx="12" ry="5"/></g>
+   <g transform="rotate(20 315 103)"><rect x="309" y="54" width="13" height="75" rx="3" fill="#ef825d"/><rect x="309" y="61" width="13" height="7" fill="#fff1c4"/><path d="M309 129h13l-6 15z" fill="#ffe4ae"/><path d="m313 138 3 6 2-6z" fill="#1c394e"/></g>
+  </svg>
+ </section>
+ <section id="panel" hidden>
+  <div id="heading" class="row between"></div>
+  <div id="tools" class="row">
+   <div id="filters" class="row" aria-label="목록 필터"></div>
+   <label id="searchBox"><svg class="i"><use href="#i-search"/></svg><input type="search" id="search" aria-label="단어 또는 뜻 검색" placeholder="단어 또는 뜻 검색" autocomplete="off"></label>
+   <select id="sort" aria-label="정렬 기준"></select>
+  </div>
+  <div id="list"></div>
+  <div id="paging" class="row between"></div>
+ </section>
+</main>
+<footer class="wrap" id="footer">이 브라우저에만 저장돼요. 기기를 옮길 때는 데이터 관리에서 백업하세요.</footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/app.js"></script>
+</body></html>
