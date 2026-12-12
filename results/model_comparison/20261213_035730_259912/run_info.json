@@ -1,0 +1,37 @@
+{
+  "method_names": {
+    "time": "경과 시간순",
+    "history": "과거 오답률",
+    "logit": "로지스틱 회귀",
+    "curve": "망각곡선",
+    "random": "무작위 평균"
+  },
+  "tie_break": "input_order",
+  "python": "3.13.2",
+  "os": "Windows",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "data_sha256": "732add3d94bcc7d2379ae0b16b08e093b795839bd717c5eb11cd46aa3fed61ce",
+  "records": 47607,
+  "users": 1478,
+  "rank_users": 845,
+  "features": [
+    "log1p(gap_s/60)",
+    "log1p(right)",
+    "log1p(wrong)",
+    "right/(right+wrong)"
+  ],
+  "seed": 370,
+  "folds": 5,
+  "min_group": 10,
+  "ratios_percent": [
+    10,
+    20,
+    30
+  ],
+  "random_trials": 10000
+}
