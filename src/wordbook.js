@@ -1,4 +1,5 @@
 // 한 브라우저의 개인 단어장. 모든 변경은 단어와 이력을 한 번에 저장한다.
+import {MAX_WORD_LENGTH, MAX_MEANING_LENGTH, MAX_REVIEW_DAYS} from './config.js';
 import {finishCard} from './review_planner.js';
 
 export const KEY = 'recallme.wordbook.v1';
@@ -13,7 +14,9 @@ function fields(word, meaning) {
   if (!word || !meaning || !/[a-z]/i.test(word) || /^[=+@\-]/.test(word) || /^[=+@\-]/.test(meaning)) {
     throw Error('영어 철자와 뜻을 입력해 주세요. 수식 기호로 시작할 수 없어요.');
   }
-  if (word.length > 100 || meaning.length > 240) throw Error('단어는 100자, 뜻은 240자 이내로 입력해 주세요.');
+  if (word.length > MAX_WORD_LENGTH || meaning.length > MAX_MEANING_LENGTH) {
+    throw Error(`단어는 ${MAX_WORD_LENGTH}자, 뜻은 ${MAX_MEANING_LENGTH}자 이내로 입력해 주세요.`);
+  }
   return {word, meaning};
 }
 function newCard(values, now) {
@@ -142,8 +145,8 @@ export function parseBook(raw) {
     const {cardId, at, word, meaning, kind, answer, firstCorrect, usedHint, durationMs, dueDate, days, reason} = row;
     const v = fields(word,meaning);
     const sum = totals.get(cardId);
-    if (!sum || !time(at) || !number(durationMs) || !dayOK(dueDate) || !number(days) || days<1 || days>14 ||
-        typeof answer !== 'string' || answer.length>100 || typeof usedHint !== 'boolean') fail();
+    if (!sum || !time(at) || !number(durationMs) || !dayOK(dueDate) || !number(days) || days<1 || days > MAX_REVIEW_DAYS ||
+        typeof answer !== 'string' || answer.length > MAX_WORD_LENGTH || typeof usedHint !== 'boolean') fail();
     if (kind === 'learn') {
       if (sum.at !== null || firstCorrect !== null || usedHint || answer !== '' || reason !== 'new') fail();
     } else if (kind === 'quiz') {
