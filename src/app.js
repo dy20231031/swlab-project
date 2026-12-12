@@ -1,10 +1,15 @@
 import {loadModel, planSession} from './review_planner.js';
 import {KEY, key, loadBook, saveBook, putCard, removeCard, importPlan, addBatch, toCSV, parseBook, recordAttempt} from './wordbook.js';
 import {startStudy} from './study.js';
+import {historyData, overviewHTML, missedWords} from './study_report.js';
 
 const $ = id => document.getElementById(id);
 const modal = $('modal');
 const pageSize = 10;
+const overview = document.createElement('section');
+overview.id = 'overview';
+$('heading').before(overview);
+let period = 7, selected = -1, report, visibleEvents = [];
 const esc = text => String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
   .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const icon = name => '<svg class="i" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
@@ -128,11 +133,19 @@ function render() {
   $('navBook').setAttribute('aria-current',log?'false':'page');
   $('hero').hidden=log;
   $('panel').hidden=false;
-  $('tools').hidden=starter || (log && !book.events.length);
+  overview.hidden=!log;
+  if (log) {
+    report=historyData(book.events,period);
+    if (!report.bins[selected]) selected=-1;
+    visibleEvents=selected<0 ? report.events : report.bins[selected].events;
+    overview.innerHTML=overviewHTML(report,period,selected,icon);
+  }
+  $('tools').hidden=starter || (log && !visibleEvents.length);
   if (!log) hero();
-  const title=log?'학습 기록':starter?'예시 단어장':'내 단어장';
-  const n=log?book.events.length:starter?examples.length:book.cards.length;
-  const actions=log ? btn('book','단어장으로','book','small') :
+  const title=log?(selected<0?'학습 내역':report.bins[selected].title):starter?'예시 단어장':'내 단어장';
+  const n=log?visibleEvents.length:starter?examples.length:book.cards.length;
+  const actions=log ? (selected<0 ? btn('book','단어장으로','book','small') :
+    btn('bin','선택 해제','cross','small','-1')) :
     starter ? (n ? btn('sampleAll',n+'개 모두 담기','plus','small') : '') :
       btn('import','CSV 가져오기','up','small')+btn('add','단어 추가','plus','small ink');
   $('heading').innerHTML='<h2>'+title+' <span class="count">'+n.toLocaleString('ko-KR')+'</span></h2>'+
@@ -142,7 +155,7 @@ function render() {
 function renderList() {
   const log=isHistory(), starter=isStarter();
   const query=key($('search').value);
-  let rows=log?[...book.events].reverse():starter?examples.map((x,i)=>({...x,id:i})):[...book.cards];
+  let rows=log?[...visibleEvents].reverse():starter?examples.map((x,i)=>({...x,id:i})):[...book.cards];
   if (!starter) {
     const tags=log?['all','learn','hit','miss','hint']:['all','new','due','later'];
     const matches=(item,tag)=>tag==='all' || (log ? (tag==='hint'?item.usedHint:eventType(item)===tag) : state(item)===tag);
@@ -182,9 +195,17 @@ function renderList() {
     }
     html+='<span class="next">'+dayLabel(item.dueDate)+'</span>'+icon('right')+'</button>';
   }
+  if (log && !visibleEvents.length) {
+    $('list').innerHTML='<div class="empty">'+icon('clock')+'<h3>'+
+      (book.events.length?'이 기간에는 학습 기록이 없어요':'첫 학습을 기다리고 있어요')+
+      '</h3>'+(book.events.length ? btn('period','전체 기록 보기','','small','0') :
+        btn('book','단어장 열기','','small'))+'</div>';
+    $('paging').replaceChildren();
+    return;
+  }
   $('list').innerHTML=rows.length ? html+'</div>' : '<div class="empty">'+icon(log?'clock':'book')+
-    '<h3>'+(starter?esc(exampleError||'단어를 등록해 주세요.'):log&&!book.events.length?'첫 학습을 기다리고 있어요':'조건에 맞는 단어가 없어요')+
-    '</h3>'+(starter?'':log&&!book.events.length?btn('book','단어장 열기','','small'):btn('reset','검색과 필터 초기화','','small'))+'</div>';
+    '<h3>'+(starter?esc(exampleError||'단어를 등록해 주세요.'):'조건에 맞는 단어가 없어요')+
+    '</h3>'+(starter?'':btn('reset','검색과 필터 초기화','','small'))+'</div>';
   $('paging').innerHTML=pages<=1?'':'<span>'+(start+1)+'–'+Math.min(start+pageSize,rows.length)+' / '+rows.length+'</span>'+
     '<div class="row controls"><button data-action="prev" aria-label="이전 페이지" '+(page===1?'disabled':'')+'>'+icon('right')+'</button>'+
     page+' / '+pages+'<button data-action="next" aria-label="다음 페이지" '+(page===pages?'disabled':'')+'>'+icon('right')+'</button></div>';
@@ -241,13 +262,13 @@ function download(data,type,name) {
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 
-function study(id) {
-  if (!model) throw Error('모델을 불러올 수 없어요.');
+function study(id, practice = null) {
+  if (!model && !practice) throw Error('모델을 불러올 수 없어요.');
   close();
   studying=true;
   try {
     startStudy({
-      modal,model,minutes,id,icon,esc,timeLabel,dayLabel, getBook:()=>book,
+      modal,model,minutes,id,icon,esc,dayLabel,practice,getBook:()=>book,
       record:(cardId,attempt,now)=>save(recordAttempt(book,model,cardId,attempt,now)),
       done:()=>{ studying=false; close(); render(); }
     });
@@ -285,6 +306,13 @@ function action(name,id) {
     case 'filter': page=1; filter=id; renderList(); break;
     case 'reset': resetView(); break;
     case 'prev': case 'next': page+=name==='prev'?-1:1; renderList(); $('heading').scrollIntoView({block:'start'}); break;
+    case 'period': period=Number(id); selected=-1; resetView(); break;
+    case 'bin':
+      selected=selected===Number(id)?-1:Number(id);
+      resetView();
+      if(selected>=0) $('heading').scrollIntoView({block:'nearest'});
+      break;
+    case 'practice': study(null,missedWords(report.events)); break;
     case 'start': study(); break;
     case 'single': study(id); break;
   }
@@ -332,7 +360,7 @@ modal.addEventListener('change',async e=>{
 });
 modal.addEventListener('cancel',e=>{if(!studying){e.preventDefault(); close();}});
 $('search').oninput=$('sort').onchange=()=>{page=1;renderList();};
-window.addEventListener('hashchange',()=>{if (book) resetView();});
+window.addEventListener('hashchange',()=>{selected=-1; if (book) resetView();});
 window.addEventListener('storage',e=>{
   if(e.key===KEY || e.key===null) {
     $('alert').textContent='다른 탭에서 단어장이 바뀌었어요. 새로고침해서 다시 열어 주세요.';
@@ -341,7 +369,7 @@ window.addEventListener('storage',e=>{
   }
 });
 function refreshDay() {
-  if (book && !studying && dateKey()!==lastDay) { lastDay=dateKey(); render(); }
+  if (book && !studying && dateKey()!==lastDay) { lastDay=dateKey(); selected=-1; render(); }
 }
 setInterval(refreshDay,30000);
 window.addEventListener('focus',refreshDay);

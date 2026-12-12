@@ -228,3 +228,125 @@ progress::-webkit-progress-value{background:var(--teal);border-radius:6px}
   #art{top:17%}
   #heading>.controls .small{padding:5px 6px}
 }
+
+/* 학습 중 진행 상황과 결과 */
+.studyWindow{width:min(520px,94%)}
+.studyWindow .modalHead{background:#fff}
+.studyWindow .modalHead .row{gap:6px}
+.studyWindow .dialogBody{padding-top:18px}
+.countdown{display:flex;align-items:center;gap:6px;color:var(--teal);background:#e7f7f2;border-radius:9px;padding:6px 10px}
+.countdown.ending{background:#fff0e6;color:#a33c19}
+.countdown .i{width:16px}
+.countdown.ending #timer{color:inherit}
+.studyProgress{font-size:14px;color:var(--soft)}
+.studyProgress b{color:var(--ink)}
+.studyProgress progress{height:8px;margin:8px 0}
+.recommendation{display:flex;gap:10px;align-items:flex-start;border-radius:13px;background:#eff6fb;padding:13px 15px;margin-top:16px;color:#244c6c;font-size:14px}
+.recommendation p{margin-top:2px;color:#44647d;font-size:13px}
+.recommendation .i{width:20px;height:20px;margin-top:2px}
+.studyWindow .featureWord{padding:24px 6px}
+.studyWindow .featureWord strong{font-size:32px}
+.studyWindow #answer{height:50px;text-align:center}
+.answerLine{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:var(--mint);color:var(--teal);font-size:14px}
+.answerLine span{flex-shrink:0;font-size:13px}
+.wrongAnswer{color:#a13620;background:#fff0e9}
+.studyWindow .notice{background:#f2f6f9;color:#415c73;margin:10px 0 0}
+.studyWindow .notice b{color:var(--navy)}
+.finishTitle{text-align:center;background:#e5f6f0;color:#205b55;padding:16px;border-radius:14px}
+.finishTitle strong{display:block;font-size:28px;color:#00655b;line-height:1.4}
+.finishTitle span,.finishTitle p{font-size:13px}
+.finishTitle p{margin-top:4px}
+.metricStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 10px}
+.metricStrip div{text-align:center;padding:0 4px}
+.metricStrip div+div{border-left:1px solid var(--line)}
+.metricStrip b{display:block;font-size:18px}
+.metricStrip span,.scoresText span{font-size:13px;color:var(--soft)}
+.metricNote{font-size:12px;line-height:1.6;margin-top:8px;text-align:center}
+.studyWindow .resultsList{max-height:200px}
+.resultsList li{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.resultsList li>div:last-child{flex-shrink:0;text-align:right}
+.resultsList strong{font-size:16px}
+.resultsList p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.resultsList .missedAnswer{color:#a13620}
+
+/* 개인 학습 기록 */
+.reportHeading{margin-bottom:18px}
+.reportHeading h1{font-size:28px}
+.reportHeading p{margin-top:4px}
+.reportHeading .seg{background:#e8eef2}
+.reportGrid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px}
+.reportCard{min-width:0;border-radius:18px;background:white;border:1px solid var(--line);padding:20px 24px;display:flex;flex-direction:column}
+.reportCard h3{margin:0;font-size:17px}
+.reportCard>.row{min-height:28px}
+.reportCard .sub{font-size:12.5px}
+.scoreBody{display:flex;align-items:center;justify-content:center;gap:9%;flex:1;padding:20px 0}
+.rateRing{width:40%;max-width:154px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#008275 var(--rate),var(--track) 0);display:grid;place-items:center}
+.rateRing>div{width:82%;aspect-ratio:1;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.rateRing b{font-size:clamp(20px,2.1vw,28px);letter-spacing:-.035em;line-height:1.3}
+.rateRing small{font-size:12px}
+.scoresText{min-width:43%}
+.scoresText div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0}
+.scoresText b{font-size:15px}
+.scoresText div:nth-child(-n+2) span:before,.keys span:before{content:"";border-radius:3px;display:inline-block;width:9px;height:9px;margin-right:6px;background:#008275}
+.scoresText div:nth-child(2) span:before{background:#ffd2bd}
+.keys{display:flex;gap:14px;color:var(--soft);font-size:13px}
+.keys span:first-child:before,.barLearn{background:#91b1d6}
+.barReview{background:#008275}
+.bars{display:flex;align-items:stretch;justify-content:space-evenly;gap:5px;flex:1;min-height:160px;padding:10px 0}
+.bars .bar{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;border-radius:10px;border:1px solid transparent;
+  font-size:12px;padding:4px 0;font-weight:500;color:var(--soft);min-width:0;max-width:110px}
+.bars .bar:hover:enabled,.bars .bar[aria-pressed=true]{background:#ecf9f6;border-color:#91c9c2;color:var(--dark)}
+.plot{position:relative;flex:1;width:100%;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;border-bottom:1px solid #d9e3eb;min-height:107px}
+.plot b{margin-bottom:3px;font-size:13px;color:var(--ink);line-height:1.2}
+.plot i{width:58%;max-width:38px;display:block}
+.plot .barReview,.plot .barReview[style="height:0%"]+.barLearn{border-radius:5px 5px 0 0}
+.retryBanner{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#e2f5ee;color:#124f48;padding:16px 24px;border-radius:16px;margin-top:16px}
+.retryBanner button{flex-shrink:0}
+.retryBanner p{margin-top:3px;color:#3e685f}
+@media(max-width:960px){
+  .reportCard{padding:16px}
+  .reportGrid{grid-template-columns:1fr 1.15fr;gap:12px}
+  .scoreBody{gap:6%}
+  .scoresText{flex:1}
+}
+@media(max-width:740px){
+  .reportGrid{grid-template-columns:1fr}
+  .reportHeading{flex-wrap:wrap;gap:10px}
+  .reportHeading h1{font-size:23px}
+  .reportHeading .seg button{padding:6px 10px}
+  .scoreBody{gap:8%;padding:10px 4px}
+  .rateRing{max-width:120px}
+  .scoresText{max-width:200px}
+  .retryBanner{padding:15px;flex-wrap:wrap}
+  .retryBanner button{padding:7px 12px;min-height:39px}
+  .reportCard .sub{font-size:12px}
+  .bars{gap:1px;min-height:148px}
+  .bars .bar,.plot b{font-size:11px}
+  .plot i{width:63%}
+}
+@media(max-width:520px){
+  .studyWindow .modalHead h2{font-size:18px}
+  .studyWindow .modalHead{gap:4px}
+  .studyWindow .modalHead .row{gap:2px}
+  .studyWindow .modalHead .small{padding:4px 7px;font-size:13px}
+  .countdown{padding:5px 7px}
+  .studyWindow .featureWord{padding:18px 4px}
+  .studyWindow .featureWord strong{font-size:27px}
+  .studyWindow .dialogBody{padding:16px}
+  .metricStrip{grid-template-columns:1fr 1fr;row-gap:12px;margin:12px 0 8px}
+  .metricStrip div:nth-child(3){border-left:0}
+  .metricStrip b{font-size:16px}
+  .recommendation{padding:11px 12px;margin-top:12px}
+  .retryBanner button{width:100%}
+  .reportHeading .seg{flex:1;max-width:255px}
+  .reportHeading .seg button{flex:1;white-space:nowrap;padding:6px 9px}
+  .reportCard{padding:15px}
+  .reportCard h3{font-size:16px}
+}
+@media(max-width:365px){
+  .studyWindow .modalHead h2{font-size:16px}
+  .studyWindow .modalHead .countdown .i{display:none}
+  .reportCard{padding:12px}
+  .rateRing b{font-size:18px}
+  .scoreBody{gap:4%}
+}
