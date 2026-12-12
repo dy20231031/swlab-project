@@ -1,8 +1,8 @@
-"""Recall Me 5단계. Duolingo 공개 표본에서 영어 단어 복습 기록을 만든다.
+"""Recall Me | 영어 단어 복습 기록 전처리
 
-실행: py run_step05.py
-선택: py run_step05.py --example 188
-원본을 직접 받았을 때: py run_step05.py --source "원본 CSV 경로"
+실행: py src/preprocess_review_data.py
+선택: py src/preprocess_review_data.py --example 188
+원본을 직접 받았을 때: py src/preprocess_review_data.py --source "원본 CSV 경로"
 
 원자료: Settles & Meeder, https://doi.org/10.7910/DVN/N8XJME
 이용 조건: CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
@@ -20,11 +20,11 @@ from urllib.request import urlopen
 
 URL = "https://raw.githubusercontent.com/VKwongData/Duolingo/main/learning_traces.13m.csv"
 ROOT = Path(__file__).resolve().parent
-# 나중에 프로젝트의 src 폴더로 옮겨도 같은 data 폴더에 저장한다.
+# src에서 실행해도 프로젝트 루트의 data와 results 폴더를 사용한다.
 if ROOT.name.lower() == "src":
     ROOT = ROOT.parent
 CSV_FILE = ROOT / "data" / "observations.csv"
-REPORT = ROOT / "results" / "step05_summary.txt"
+REPORT = ROOT / "results" / "preprocessing_summary.txt"
 COLUMNS = ["block", "learner", "at", "gap_s", "right", "wrong", "miss"]
 REQUIRED = {"learning_language", "history_seen", "session_seen", "user_id",
             "timestamp", "lexeme_id", "delta", "history_correct", "session_correct"}
@@ -86,7 +86,7 @@ def prepare(raw, example):
             raise ValueError(f"원본 {total}번째 행에서 중복 기록을 발견했습니다.")
         seen.add(key)
 
-        # 기존 시간순 비교용 구간 번호. 6단계 모델의 입력에는 쓰지 않는다.
+        # 시간순 비교를 위한 구간 번호로, 모델의 입력 변수에서는 제외한다.
         block = 0 if total <= 64000 else 1 if total <= 80000 else 2
         rows.append([block, learner, timestamp, gap, right, wrong, miss])
         if len(rows) == example:
@@ -145,7 +145,7 @@ def write_csv(rows):
     else:
         with CSV_FILE.open("x", newline="", encoding="utf-8") as file:
             file.write(content)
-    # 6단계 결과의 data_sha256과 대조할 수 있는 파일 지문이다.
+    # 모델 평가에 같은 데이터를 사용했는지 확인하기 위한 해시다.
     data = CSV_FILE.read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
 
@@ -160,12 +160,12 @@ def main():
     stats = summarize(rows)
     digest = write_csv(rows)
 
-    lines = ["Recall Me   STEP 5", "", *filters, "", *stats, "", *detail,
+    lines = ["Recall Me | 영어 단어 복습 기록 전처리 결과", "", *filters, "", *stats, "", *detail,
              "", "data_sha256 = " + digest]
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:-2]))
-    print("\nSTEP 6 입력 파일 ", CSV_FILE)
+    print("\n모델 학습 및 평가용 파일 ", CSV_FILE)
     print("검토용 요약 파일 ", REPORT)
 
 
