@@ -1,0 +1,35 @@
+# Python and local settings
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal learning history and local downloads
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+data/raw/
+data/private/
+**/learning_traces*.csv
+local/
+*.mp4
+# Submission-only assets
+video/
+submission/
+TP계획서_*.pdf
+TP계획서_*.docx
+TP_*.zip
+
+**/duo80k.csv
