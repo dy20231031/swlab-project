@@ -38,10 +38,12 @@ export function startStudy({modal,model,minutes,id,icon,esc,dayLabel,getBook,rec
   let current, issuedAt, phase, usedHint, goal=1, initial, timer;
   let drill=practice, answers=[], summaryMessage='', summarySeconds=0;
   const timed=()=>!id && !drill;
+  // 이미 열린 문제는 종료 시각에 제출해도 인정한다. 새 문제는 시간이 남아야 낸다.
+  const pastDeadline = now => timed() && now > end;
   const button=(action,text,style='')=>
     '<button type="button" data-study="'+action+'" class="'+style+'">'+text+'</button>';
   const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-  const remaining=()=>Math.max(0,Math.ceil((end-Date.now())/1000));
+  const remaining=(now=Date.now())=>Math.max(0,Math.ceil((end-now)/1000));
   const count=()=>drill ? answers.length : completed.length;
   const elapsed=now=>Math.max(0,Math.floor((now-start)/1000));
 
@@ -129,7 +131,7 @@ export function startStudy({modal,model,minutes,id,icon,esc,dayLabel,getBook,rec
   function submit(answer='') {
     if (!['learn','quiz'].includes(phase)) return;
     const now=Date.now();
-    if(timed() && now>=end) return expire();
+    if (pastDeadline(now)) return expire();
     let event,more;
     if (drill) {
       // 오답 연습은 메모리에서만 채점하고 원래 복습 이력을 변경하지 않는다.
@@ -198,7 +200,8 @@ export function startStudy({modal,model,minutes,id,icon,esc,dayLabel,getBook,rec
       button(practice?'close':'back',practice?'확인':'학습 요약으로','primary wide topGap'));
   }
   function expire() {
-    summary('시간이 끝났어요. 미완료 단어는 기록하지 않았어요.');
+    summary(phase==='result' ? '방금 마친 단어까지 저장했어요.' :
+      '시간이 끝났어요. 미완료 단어는 기록하지 않았어요.');
   }
   function stop() {
     if (drill && !practice) { drill=null; return summary(); }
@@ -242,11 +245,13 @@ export function startStudy({modal,model,minutes,id,icon,esc,dayLabel,getBook,rec
   modal.oncancel=e=>{e.preventDefault();stop();};
   advance();
   if(timed() && phase!=='summary') timer=setInterval(()=>{
+    const now=Date.now();
+    if (pastDeadline(now)) return expire();
     const el=modal.querySelector('#timer');
     if(el) {
-      el.textContent=clock(remaining());
-      el.parentElement.classList.toggle('ending',remaining()<=30);
+      const secondsLeft=remaining(now);
+      el.textContent=clock(secondsLeft);
+      el.parentElement.classList.toggle('ending',secondsLeft<=30);
     }
-    if(Date.now()>=end) expire();
   },250);
 }
