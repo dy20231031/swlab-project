@@ -1,3 +1,5 @@
+import {MS_PER_DAY, MS_PER_SECOND} from './config.js';
+
 // 학습 직후 요약과 기록 화면이 같은 채점 기준을 사용한다.
 export function summarize(events) {
   const quizzes = events.filter(e => e.kind === 'quiz');
@@ -9,11 +11,11 @@ export function summarize(events) {
   return {
     learned: events.length - count, count, correct, hints, wrong,
     rate: count ? 100 * correct / count : null,
-    average: count ? ms / count / 1000 : null
+    average: count ? ms / count / MS_PER_SECOND : null
   };
 }
 
-// 한 단어를 여러 번 틀렸을 때 마지막 오답의 단어와 뜻으로 한 번만 연습한다.
+// 같은 단어를 여러 번 틀렸다면 마지막 오답 기록 한 건만 남긴다.
 export function missedWords(events) {
   const unique = new Map();
   for (const e of summarize(events).wrong.reverse()) {
@@ -34,14 +36,14 @@ function rateLabel(rate) {
 // 기기의 현지 날짜로 묶는다. 일광 절약 시간 전환일에도 하루는 한 칸이다.
 function dayNumber(ms) {
   const d = new Date(ms);
-  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / MS_PER_DAY;
 }
 function shortDate(n) {
-  const d = new Date(n * 86400000);
+  const d = new Date(n * MS_PER_DAY);
   return (d.getUTCMonth()+1) + '/' + d.getUTCDate();
 }
 function fullDate(n) {
-  const d = new Date(n * 86400000);
+  const d = new Date(n * MS_PER_DAY);
   return d.getUTCFullYear() + '.' + String(d.getUTCMonth()+1).padStart(2,'0') + '.' +
     String(d.getUTCDate()).padStart(2,'0');
 }

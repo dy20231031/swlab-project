@@ -272,11 +272,17 @@ function previewCSV(text) {
 }
 function dataBox() {
   restoring=null;
+  const restoreField='<label class="file">전체 백업 복원<input id="restore" type="file" accept=".json,application/json"></label><div id="restorePreview"></div>';
+  if (!book) {
+    show('단어장 복구','<p>저장된 단어장을 읽지 못했어요. 원본을 먼저 내려받고, 이전에 만든 정상 백업을 선택하세요.</p>'+
+      createButton('rawBackup','현재 원본 저장','down','wide topGap')+restoreField);
+    return;
+  }
   show('데이터 관리','<p>단어 '+book.cards.length+'개와 학습 기록 '+book.events.length+'건을 이 브라우저에 저장하고 있어요.</p>'+
     '<p class="sub">다른 기기나 주소에서 계속하려면 전체 백업을 받아서 옮겨 주세요. 사이트 데이터를 지우면 기록도 사라져요.</p>'+
     createButton('backup','전체 백업 받기 (JSON)','down','wide primary topGap')+
     createButton('export','단어와 뜻만 받기 (CSV)','down','wide topGap')+
-    '<label class="file">전체 백업 복원<input id="restore" type="file" accept=".json,application/json"></label><div id="restorePreview"></div>');
+    restoreField);
 }
 function download(data,type,name) {
   const url=URL.createObjectURL(new Blob([data],{type}));
@@ -299,8 +305,14 @@ function study(id, practice = null) {
 }
 
 function action(name,id) {
-  const card=book.cards.find(c=>c.id===id);
+  const card=book?.cards.find(c=>c.id===id);
   switch(name) {
+    case 'rawBackup': {
+      const raw=localStorage.getItem(KEY);
+      if (raw===null) throw Error('저장된 원본을 찾지 못했어요.');
+      download(raw,'application/json','_original.json');
+      break;
+    }
     case 'close': close(); break;
     case 'reload': location.reload(); break;
     case 'book': case 'history': location.hash=name; break;
@@ -322,7 +334,11 @@ function action(name,id) {
     case 'data': dataBox(); break;
     case 'export': download(toCSV(book.cards),'text/csv;charset=utf-8','_words.csv'); break;
     case 'backup': download(JSON.stringify(book),'application/json','_backup.json'); break;
-    case 'confirmRestore': saved(restoring,'백업을 복원했어요.'); break;
+    case 'confirmRestore':
+      if (!restoring) throw Error('복원할 백업 파일을 선택하세요.');
+      saved(restoring,'백업을 복원했어요.');
+      $('alert').hidden=true;
+      break;
     case 'time': minutes=Number(id); custom=false; hero(); break;
     case 'custom': show('학습 시간 설정','<form id="customTime"><label>공부할 시간 (1~'+MAX_MINUTES+'분)<input type="number" id="duration" min="1" max="'+MAX_MINUTES+'" step="1" value="'+minutes+'" required autofocus></label>'+
       '<div class="actions">'+createButton('close','취소')+'<button class="primary">적용</button></div></form>'); break;
@@ -343,7 +359,9 @@ function action(name,id) {
 
 document.addEventListener('click',e=>{
   const target=e.target.closest('[data-action]');
-  if (!target || !book || studying) return;
+  if (!target || studying) return;
+  // 단어장을 읽지 못한 상태에서는 백업과 복원만 허용한다.
+  if (!book && !['data','close','rawBackup','confirmRestore'].includes(target.dataset.action)) return;
   try { action(target.dataset.action,target.dataset.id); } catch(err) { fail(err); }
 });
 modal.addEventListener('submit',e=>{
@@ -363,6 +381,7 @@ modal.addEventListener('change',async e=>{
   const input=e.target, file=input.files?.[0];
   if (!file) return;
   const csv=input.id==='csv';
+  if (!csv) restoring=null;
   $(csv?'preview':'restorePreview').replaceChildren();
   $('dialogError').hidden=true;
   try {
@@ -382,7 +401,7 @@ modal.addEventListener('change',async e=>{
   } catch(err) { fail(err); }
 });
 modal.addEventListener('cancel',e=>{if(!studying){e.preventDefault(); close();}});
-$('search').oninput=$('sort').onchange=()=>{page=1;renderList();};
+$('search').oninput=$('sort').onchange=()=>{if (book) {page=1;renderList();}};
 window.addEventListener('hashchange',()=>{selected=-1; if (book) resetView();});
 window.addEventListener('storage',e=>{
   if(e.key===KEY || e.key===null) {
@@ -412,7 +431,7 @@ async function init() {
   $('hosting').hidden=true;
   try { book=loadBook(); resetView(); }
   catch (err) {
-    $('alert').textContent='저장된 단어장을 읽지 못했어요. 브라우저의 저장 권한을 확인해 주세요. '+err.message;
+    $('alert').textContent='저장된 단어장을 읽지 못했어요. 브라우저 저장 권한을 확인하거나 데이터 관리에서 백업을 복원해 주세요. '+err.message;
     $('alert').hidden=false;
   }
 }

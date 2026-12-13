@@ -75,8 +75,12 @@ class StudySession {
     if (this.timed && !this.timer.canIssue(now)) return this.expire();
     let risk = null;
     if (this.practiceQueue) {
-      this.current = this.practiceQueue[this.practiceAnswers.length];
-      if (!this.current) return this.finishPractice();
+      // 과거 기록은 그대로 두고, 오답 연습에서는 수정한 단어와 뜻을 사용한다.
+      const missed = this.practiceQueue[this.practiceAnswers.length];
+      if (!missed) return this.finishPractice();
+      const card = this.getBook().cards.find(item => item.id === missed.cardId);
+      if (!card) throw Error('연습할 단어를 찾을 수 없어요.');
+      this.current = {...missed, word: card.word, meaning: card.meaning};
     } else {
       const item = this.cardId ? {id: this.cardId} : this.plan(now).queue[0];
       if (!item) return this.summary('남은 시간에 맞는 학습을 마쳤어요.');

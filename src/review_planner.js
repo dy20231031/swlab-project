@@ -75,7 +75,9 @@ export function sessionGoal(minutes, completed, elapsedSeconds, available) {
   // 첫 몇 문제는 한 번의 긴 멈춤에도 평균이 크게 바뀌므로 기본 속도로 시작한다.
   const hasPace = completed >= MIN_WORDS_FOR_ADJUSTMENT && elapsedSeconds > 0;
   const seconds = hasPace ? elapsedSeconds / completed : INITIAL_SECONDS_PER_WORD;
-  const extra = Math.min(available - completed, Math.floor(remaining / seconds));
+  // 평균을 먼저 구하면 반올림 오차로 500 / (100 / 3)이 15보다 작아진다.
+  const capacity = hasPace ? (remaining * completed) / elapsedSeconds : remaining / seconds;
+  const extra = Math.min(available - completed, Math.floor(capacity));
   return {total: completed + extra, extra, remaining, seconds};
 }
 
