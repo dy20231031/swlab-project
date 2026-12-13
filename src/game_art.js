@@ -1,4 +1,4 @@
-// Recall Me 미니게임의 배경과 캐릭터. 외부 이미지 요청 없이 그린다.
+// Memory Fit 미니게임의 배경과 캐릭터. 외부 이미지 요청 없이 그린다.
 export const star='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18 3Q20-1 23 4L27 12 36 14Q41 15 37 19L30 26 31 35Q31 39 27 37L20 33 11 37Q7 39 8 34L9 26 2 19Q-1 15 4 14L13 12Z" fill="#ffdc63" stroke="#fff3b1" stroke-width="2"/><path d="M15 18v3m10-3v3" stroke="#5e4753" stroke-width="3" stroke-linecap="round"/></svg>';
 const scenery=`<svg class="moon" viewBox="0 0 90 95" aria-hidden="true"><path d="M75 72A40 40 0 0 1 36 6A43 43 0 1 0 75 72" fill="#fff0bf"/><path d="m65 16 3 10 9 3-9 2-3 11-3-11-9-2 9-3Z" fill="#ffeea1"/></svg>
 <svg class="land" aria-hidden="true" viewBox="0 0 1000 650" preserveAspectRatio="none">

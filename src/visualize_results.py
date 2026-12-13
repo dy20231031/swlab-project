@@ -1,4 +1,4 @@
-"""Recall Me 실험 결과를 읽어 그래프를 만든다. 모델 학습과 예측은 실행하지 않는다.
+"""Memory Fit 실험 결과를 읽어 그래프를 만든다. 모델 학습과 예측은 실행하지 않는다.
 
 프로젝트 루트에서 실행
   py src/visualize_results.py
@@ -120,7 +120,7 @@ def run_plots(folder):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Recall Me 추천 실험 시각화")
+    parser = argparse.ArgumentParser(description="Memory Fit 추천 실험 시각화")
     parser.add_argument("--run", help="실행 폴더명. 생략하면 필요한 파일이 모두 있는 최신 폴더를 사용")
     parser.add_argument("--check", action="store_true", help="설치 및 그래프 생성 없이 입력만 검사")
     args = parser.parse_args()

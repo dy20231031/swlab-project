@@ -63,9 +63,9 @@ def page(topic, title, subtitle):
     fig = plt.figure(figsize=(40/3, 7.5), dpi=144, facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1], xlim=(0,1200), ylim=(675,0))
     ax.axis("off")
-    text(ax, 56, 42, "Recall Me", 16, NAVY, True)
-    rule(ax, 168, 32, 168, 54)
-    text(ax, 187, 43, topic, 12, TEAL, True)
+    text(ax, 56, 42, "Memory Fit", 16, NAVY, True)
+    rule(ax, 191, 32, 191, 54)
+    text(ax, 210, 43, topic, 12, TEAL, True)
     text(ax, 1144, 43, "학습자 단위 5겹 교차검증", 11.5, MUTED, False, "right")
     text(ax, 55, 93, title, 26, NAVY, True)
     text(ax, 57, 137, subtitle, 14, MUTED)
@@ -269,7 +269,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=dest) as tmp:
         stage = Path(tmp)
         with PdfPages(stage / "model_comparison.pdf",
-                      metadata={"Title":"Recall Me | 복습 추천 성능 비교"}) as pdf:
+                      metadata={"Title":"Memory Fit | 복습 추천 성능 비교"}) as pdf:
             for name,draw in CHARTS.items():
                 fig = draw(*data)
                 fig.savefig(stage / (name+".png"),dpi=144,facecolor="white")

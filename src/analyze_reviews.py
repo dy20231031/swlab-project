@@ -1,7 +1,7 @@
-"""Recall Me의 복습 기준값과 추천 실패 사례 분석. 프로젝트 루트에서 실행한다.
+"""Memory Fit의 복습 기준값과 추천 실패 사례 분석. 프로젝트 루트에서 실행한다.
 
 py src/analyze_reviews.py --check   입력만 검증
-py src/analyze_reviews.py           분석, CSV, 요약, 그래프와 PDF 생성
+py src/analyze_reviews.py           분석, CSV, 요약과 그래프 생성
 
 기본값은 앱의 MODEL_RUN이다. 기존 학습 결과, 웹 앱, 사용자 기록은 변경하지 않는다.
 """

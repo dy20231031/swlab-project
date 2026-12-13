@@ -37,7 +37,7 @@ def load_data(raw):
 
 
 def summary_text(data, ranks, errors, eligible_users):
-    lines = ["Recall Me   복습 추천 방식 비교", "",
+    lines = ["Memory Fit   복습 추천 방식 비교", "",
              f"전체 기록 {len(data):,}건 / 학습자 {data['learner'].nunique():,}명",
              f"실제 오답 {data['miss'].sum():,}건 / 전체 오답률 {data['miss'].mean():.2%}",
              f"학습자 단위 {FOLDS}겹 교차검증 / 매 회차 학습자 중복 검사 통과",

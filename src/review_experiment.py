@@ -341,7 +341,7 @@ def failure_section(cases, prior, info):
 
 def report(meta, summary, ranks, folds, cases, prior, info):
     text = [
-        "Recall Me   복습 기준값 비교와 추천 실패 사례", "",
+        "Memory Fit   복습 기준값 비교와 추천 실패 사례", "",
         f"실험 폴더 {info['run']}    기록 {meta['records']:,}건    학습자 {meta['users']:,}명",
         "재실행   py src/analyze_reviews.py",
         "강의 연계   7강 기계학습을 응용한 로지스틱 회귀로 오답 위험을 예측하고, 5강 난수로 미래 응답을 모의 생성했다.", "",

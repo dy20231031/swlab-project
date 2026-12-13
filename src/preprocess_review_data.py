@@ -1,4 +1,4 @@
-"""Recall Me | 영어 단어 복습 기록 전처리
+"""Memory Fit | 영어 단어 복습 기록 전처리
 
 실행: py src/preprocess_review_data.py
 선택: py src/preprocess_review_data.py --example 188
@@ -177,7 +177,7 @@ def main():
     stats = summarize(rows)
     digest = write_csv(rows)
 
-    lines = ["Recall Me | 영어 단어 복습 기록 전처리 결과", "", *filters, "", *stats, "", *detail,
+    lines = ["Memory Fit | 영어 단어 복습 기록 전처리 결과", "", *filters, "", *stats, "", *detail,
              "", "data_sha256 = " + digest]
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")

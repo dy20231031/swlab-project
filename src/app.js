@@ -5,6 +5,7 @@ import {startStudy} from './study.js';
 import {showGames, closeGame} from './games.js';
 import {historyData, overviewHTML, missedWords} from './study_report.js';
 
+const appName = document.querySelector('.brand').textContent.trim();
 const $ = id => document.getElementById(id);
 const modal = $('modal');
 const PAGE_SIZE = 10;
@@ -134,7 +135,7 @@ function render() {
   if (!book) return;
   const log=isHistory(), starter=isStarter();
   const games=location.hash==='#games';
-  document.title='Recall Me | '+(games?'미니게임':log?'학습 기록':'내 단어장');
+  document.title=appName+' | '+(games?'미니게임':log?'학습 기록':'내 단어장');
   $('navGames').setAttribute('aria-current',games?'page':'false');
   $('navHistory').setAttribute('aria-current',log?'page':'false');
   $('navBook').setAttribute('aria-current',log || games?'false':'page');
@@ -280,7 +281,7 @@ function dataBox() {
 function download(data,type,name) {
   const url=URL.createObjectURL(new Blob([data],{type}));
   const a=document.createElement('a');
-  a.href=url; a.download='RecallMe_'+dateKey()+name; a.click();
+  a.href=url; a.download=appName.replace(/\s+/g, '')+'_'+dateKey()+name; a.click();
   setTimeout(()=>URL.revokeObjectURL(url), DOWNLOAD_CLEANUP_MS);
 }
 

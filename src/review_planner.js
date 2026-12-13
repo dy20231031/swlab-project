@@ -3,7 +3,7 @@ import {
   REVIEW_THRESHOLD, SECONDS_PER_DAY, SECONDS_PER_MINUTE, MS_PER_SECOND
 } from './config.js';
 
-// Recall Me | 한 사용자의 복습 목록과 다음 복습일을 계산한다.
+// Memory Fit | 한 사용자의 복습 목록과 다음 복습일을 계산한다.
 // 날짜는 사용자 기기의 현지 날짜, 학습 시각은 Unix 밀리초로 다룬다.
 export const MODEL_RUN = '20261213_035730_259912';
 const features = ['log1p(gap_s/60)', 'log1p(right)', 'log1p(wrong)', 'right/(right+wrong)'];
