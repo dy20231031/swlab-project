@@ -99,10 +99,23 @@ class StudySession {
     return missProbability(this.model, gapSeconds, card.right, card.wrong);
   }
 
+  isOtherWordWithSameMeaning(answer) {
+    const typed = key(answer);
+    if (!typed || typed === key(this.current.word)) return false;
+    const match = this.getBook().cards.find(card => key(card.word) === typed);
+    return Boolean(match && key(match.meaning) === key(this.current.meaning));
+  }
+
   submit(answer = '') {
     if (!['learn', 'quiz'].includes(this.phase)) return;
     const now = Date.now();
     if (this.timed && !this.timer.canSubmit(now)) return this.expire();
+
+    // 뜻만 보고 같은 뜻의 다른 등록어를 썼다면 채점하지 않고 같은 문제를 유지한다.
+    if (this.phase === 'quiz' && this.isOtherWordWithSameMeaning(answer)) {
+      this.usedHint = true;
+      return this.view.retryWithInitial(this.current.word);
+    }
 
     const event = this.practiceQueue ? this.gradePractice(answer, now) : this.saveAnswer(answer, now);
     this.phase = 'result';

@@ -101,6 +101,14 @@ export class StudyView {
     this.modal.classList.remove('studyWindow');
   }
 
+  retryWithInitial(word) {
+    const message = this.modal.querySelector('#retryClue');
+    const input = this.modal.querySelector('#answer');
+    message.textContent = `뜻은 맞아요! ‘${word[0]}’로 시작하는 단어를 다시 입력해 보세요.`;
+    input.value = '';
+    input.focus();
+  }
+
   showHint(word) {
     const hint = this.modal.querySelector('[data-study=hint]');
     hint.textContent = word.slice(0, 1) + '… (' + word.length + '자)';
@@ -142,8 +150,8 @@ export class StudyView {
     }
     const prompt = options.learn
       ? this.wordHtml(card) + button('learn', '익혔어요 ' + this.icon('check'), 'primary wide')
-      : `<div class="featureWord"><strong>${this.escapeHTML(card.meaning)}</strong>영어로 입력해 보세요.</div>
-        <form id="quiz"><input id="answer" aria-label="영어 답" placeholder="영어 단어" required autofocus lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${MAX_WORD_LENGTH}">
+      : `<div class="featureWord"><strong>${this.escapeHTML(card.meaning)}</strong><span id="retryClue" role="status" aria-live="polite">영어로 입력해 보세요.</span></div>
+        <form id="quiz"><input id="answer" aria-label="영어 답" aria-describedby="retryClue" placeholder="영어 단어" required autofocus lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="${MAX_WORD_LENGTH}">
         <div class="row between quizOptions">${button('hint', this.icon('bulb') + '힌트', 'plain small')}${button('skip', '모르겠어요', 'plain small')}</div>
         <button class="primary wide">정답 확인</button></form>`;
     const title = progress?.practice ? '오답 연습' : options.learn ? '새 단어 익히기' : '단어 복습';
